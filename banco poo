@@ -1,0 +1,42 @@
+import java.util.Scanner;
+class ContaDoBanco {
+    int numConta;
+    String tipo;
+    String dono;
+    double saldo;
+    boolean status;
+    Scanner teclado = new Scanner(System.in);
+    void abrirConta() {
+        System.out.println("Digite o numero da conta: ");
+        numConta = teclado.nextInt();
+        teclado.nextLine();
+
+        System.out.println("Qual o tipo da conta: ");
+        tipo = teclado.nextLine();
+
+        System.out.println("Digite o nome do dono: ");
+        dono = teclado.nextLine();
+
+        System.out.println("Digite o saldo inicial: ");
+        saldo = teclado.nextDouble();
+
+        status = true;
+        System.out.println("Conta aberta com sucesso!");
+    }
+    void mostrarDados() {
+        System.out.println("Numero: " + numConta);
+        System.out.println("Tipo: " + tipo);
+        System.out.println("Dono: " + dono);
+        System.out.println("Saldo: " + saldo);
+        System.out.println("Status: " + (status ? "Aberta" : "Fechada"));
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+
+        ContaDoBanco conta = new ContaDoBanco();
+
+        conta.abrirConta();
+        conta.mostrarDados();
+    }
+}
